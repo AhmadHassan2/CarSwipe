@@ -28,6 +28,7 @@ Next.js 16 · React 19 · TypeScript · PostgreSQL · Prisma 7 · Auth.js · Tai
 - **My Garage.** Saved cars with search, a body-style filter and sorting, plus recently viewed cars.
 - **Compare.** Up to four cars side by side, with the best price, year, mileage and horsepower marked.
 - **Messaging.** One conversation per buyer per listing, with unread badges, read receipts and new messages arriving without a refresh.
+- **Ask CarSwipe.** A local AI assistant that turns a plain-English request into a shortlist and comparisons. [Details below](#ask-carswipe-local-ai-assistant).
 - **Seller ratings.** 1–5 star reviews. Only buyers who have messaged a seller can rate them, which keeps out drive-by ratings.
 
 ### For sellers
@@ -88,6 +89,8 @@ pnpm dev                      # http://localhost:3000
 | `AUTH_TRUST_HOST` | ✓ | `true` for local development and most hosts |
 | `NEXT_PUBLIC_APP_URL` | ✓ | Public base URL, e.g. `http://localhost:3000` |
 | `AUTH_GOOGLE_ID` / `AUTH_GOOGLE_SECRET` | | Enables "Continue with Google". The button is hidden when these are blank |
+| `ASK_CARSWIPE_ENABLED` | | `true` turns on the local [Ask CarSwipe](#ask-carswipe-local-ai-assistant) assistant, which uses your Claude Code login. Keep it off on any shared deployment |
+| `ASK_CARSWIPE_MODEL` | | Model for Ask CarSwipe. Defaults to `claude-opus-5-5` |
 
 ### Demo accounts
 
@@ -103,6 +106,31 @@ Other sellers: `hello@lakeshore.demo`, `info@peelpremium.demo`, `team@steeltown.
 
 > Demo listings use free [Unsplash](https://unsplash.com/license) photos of the same make and model. They're representative stock images, not the actual car, and each demo listing says so.
 
+## Ask CarSwipe (local AI assistant)
+
+Describe the car you want in plain English at **`/ask`**. You get a shortlist of real listings, can refine it with follow-ups, compare cars, and open the results in CarSwipe.
+
+It runs on **your own Claude Code login** through the [Claude Agent SDK](https://code.claude.com/docs/en/agent-sdk), so no API key is needed. Because of that it is **for local use only**: it's off by default, and it must never be enabled on a deployment other people can reach.
+
+**Setup**
+
+1. Install Claude Code and sign in once (run `claude` and follow the login prompt).
+2. Add `ASK_CARSWIPE_ENABLED=true` to `.env`.
+3. Restart `pnpm dev`, sign in to CarSwipe, and open http://localhost:3000/ask (also in the header and account menu).
+
+**Try it**
+
+1. *Find me a used SUV under $25,000 near Mississauga. I'd prefer Toyota or Honda, but I'm open to other brands.*
+2. *Include hatchbacks too.* (The budget and location carry over.)
+3. *Compare the first two.*
+
+**How it works**
+
+- Claude gets two read-only tools that run inside the Next.js server: `search_listings` and `compare_listings` (`src/server/assistant/agent.ts`). All of Claude Code's built-in tools (shell, files, web) are disabled, your personal Claude Code settings aren't loaded, and the Claude process receives no database credentials.
+- Searches reuse the Browse filters (`buildVehicleWhere`) and the swipe deck's recommendation scorer, and only see active listings. Requirements are hard filters; preferences only change the order. "Under $25,000" excludes a car at exactly $25,000, and "up to $25,000" includes it.
+- Each shortlist has an **Open this search in CarSwipe** link that uses the Browse URL format, with a note for anything the website can't apply (such as brand preferences). Comparisons link to `/compare?ids=…`.
+- `pnpm ask:smoke` runs the search and compare tools against your local database without Claude and without writing anything.
+
 ## Scripts
 
 | Command | What it does |
@@ -112,6 +140,7 @@ Other sellers: `hello@lakeshore.demo`, `info@peelpremium.demo`, `team@steeltown.
 | `pnpm lint` | ESLint |
 | `pnpm typecheck` | TypeScript, no emit |
 | `pnpm test` | Unit tests (Vitest) |
+| `pnpm ask:smoke` | Read-only check of the Ask CarSwipe search and compare tools against the local database |
 | `pnpm db:migrate` | Create and apply migrations in development |
 | `pnpm db:deploy` | Apply migrations in production |
 | `pnpm db:seed` | Reset demo data. Only demo users and listings are replaced, so real accounts survive |
@@ -140,6 +169,8 @@ prisma/
   schema.prisma           data model (15 models)
   migrations/             SQL migrations
   seed.ts, seed-data/     demo cars, sellers, reviews and view history
+scripts/
+  ask-smoke.ts            read-only check of the Ask CarSwipe tools
 src/
   app/
     (site)/               pages with the main header, footer and mobile nav
@@ -147,9 +178,10 @@ src/
     api/                  route handlers (JSON APIs)
     actions/              server actions (auth, messages, account, preferences)
   components/             UI by feature (swipe, browse, sell, messages…) plus ui/ (shadcn)
-  features/               pure logic shared by client and server: filters, schemas, scoring
+  features/               pure logic shared by client and server: filters, schemas, scoring, assistant search
   server/
     services/             business logic and database access, server-only
+    assistant/            Ask CarSwipe agent (Claude Agent SDK) and feature flag
     storage/              image processing and storage
     auth.ts, db.ts, api.ts, rate-limit.ts
   store/                  Zustand stores
@@ -196,7 +228,7 @@ The scorer is a pure function, so it is unit-tested and could be swapped for a l
 ## Testing
 
 ```bash
-pnpm test        # 16 unit tests: listing validation, filter parsing, redirects, recommendation scoring
+pnpm test        # 28 unit tests: listing validation, filter parsing, redirects, recommendation scoring, Ask CarSwipe search and comparison
 pnpm lint && pnpm typecheck
 ```
 

@@ -8,13 +8,13 @@ import { SearchCommand } from "./search-command";
 import { NotificationsMenu } from "./notifications-menu";
 import { UserMenu } from "./user-menu";
 import { CountBadge } from "./count-badge";
-import { PRIMARY_NAV, isActive } from "./nav-links";
+import { ASK_LINK, PRIMARY_NAV, isActive } from "./nav-links";
 import { Button } from "@/components/ui/button";
 import { useViewer } from "@/components/providers/viewer-context";
 import { useCounts } from "@/hooks/use-counts";
 import { cn } from "@/lib/utils";
 
-export function SiteHeader() {
+export function SiteHeader({ askEnabled = false }: { askEnabled?: boolean }) {
   const viewer = useViewer();
   const pathname = usePathname();
   const { data: counts } = useCounts();
@@ -24,7 +24,7 @@ export function SiteHeader() {
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 sm:px-6">
         <Logo />
         <nav aria-label="Main" className="ml-4 hidden items-center gap-1 md:flex">
-          {PRIMARY_NAV.map((link) => {
+          {[...PRIMARY_NAV, ...(askEnabled ? [ASK_LINK] : [])].map((link) => {
             const active = isActive(pathname, link.href);
             return (
               <Link
@@ -55,7 +55,7 @@ export function SiteHeader() {
                 <Link href="/sell"><Plus /> Sell your car</Link>
               </Button>
               <NotificationsMenu />
-              <UserMenu viewer={viewer} />
+              <UserMenu viewer={viewer} askEnabled={askEnabled} />
             </>
           ) : (
             <>

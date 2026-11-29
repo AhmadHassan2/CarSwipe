@@ -12,6 +12,7 @@ export const PROTECTED_PREFIXES = [
   "/profile",
   "/settings",
   "/onboarding",
+  "/ask",
 ];
 
 export const authConfig = {

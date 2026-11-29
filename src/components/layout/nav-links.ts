@@ -1,4 +1,4 @@
-import { Compass, Flame, Heart, MessageCircle, PlusCircle, type LucideIcon } from "lucide-react";
+import { Compass, Flame, Heart, MessageCircle, MessagesSquare, PlusCircle, type LucideIcon } from "lucide-react";
 
 export type NavLink = { href: string; label: string; icon: LucideIcon; countKey?: "messages" };
 
@@ -8,6 +8,9 @@ export const PRIMARY_NAV: NavLink[] = [
   { href: "/saved", label: "Garage", icon: Heart },
   { href: "/messages", label: "Messages", icon: MessageCircle, countKey: "messages" },
 ];
+
+/** Ask CarSwipe, shown only when the local assistant is enabled. */
+export const ASK_LINK: NavLink = { href: "/ask", label: "Ask", icon: MessagesSquare };
 
 export const SELL_LINK: NavLink = { href: "/sell", label: "Sell", icon: PlusCircle };
 

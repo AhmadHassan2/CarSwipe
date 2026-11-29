@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useTheme } from "next-themes";
-import { LayoutDashboard, LogOut, Monitor, Moon, Settings, Sun, User, Car, Heart } from "lucide-react";
+import { LayoutDashboard, LogOut, Monitor, Moon, Settings, Sun, User, Car, Heart, MessagesSquare } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -21,7 +21,7 @@ import { UserAvatar } from "@/components/shared/user-avatar";
 import { signOutAction } from "@/app/actions/auth";
 import type { Viewer } from "@/types/viewer";
 
-export function UserMenu({ viewer }: { viewer: Viewer }) {
+export function UserMenu({ viewer, askEnabled = false }: { viewer: Viewer; askEnabled?: boolean }) {
   const { theme, setTheme } = useTheme();
   return (
     <DropdownMenu>
@@ -37,6 +37,7 @@ export function UserMenu({ viewer }: { viewer: Viewer }) {
         <DropdownMenuGroup>
           <DropdownMenuItem asChild><Link href="/profile"><User /> Profile</Link></DropdownMenuItem>
           <DropdownMenuItem asChild><Link href="/saved"><Heart /> My Garage</Link></DropdownMenuItem>
+          {askEnabled && <DropdownMenuItem asChild><Link href="/ask"><MessagesSquare /> Ask CarSwipe</Link></DropdownMenuItem>}
           <DropdownMenuItem asChild><Link href="/dashboard"><LayoutDashboard /> Seller dashboard</Link></DropdownMenuItem>
           <DropdownMenuItem asChild><Link href="/sell"><Car /> Sell a car</Link></DropdownMenuItem>
           <DropdownMenuItem asChild><Link href="/settings"><Settings /> Settings</Link></DropdownMenuItem>

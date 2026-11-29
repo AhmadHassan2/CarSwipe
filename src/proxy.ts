@@ -19,5 +19,6 @@ export const config = {
     "/profile/:path*",
     "/settings/:path*",
     "/onboarding/:path*",
+    "/ask/:path*",
   ],
 };
