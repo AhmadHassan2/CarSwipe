@@ -687,4 +687,46 @@ export const VEHICLES: SeedVehicle[] = [
     description: "Safe, quick and comfortable. Volvo serviced.",
     photos: ["1629897048514-3dd7414fe72a"], daysAgo: 13,
   },
+
+  // Budget picks (under $25k). These reuse photos of the same model listed above.
+  {
+    seller: "priya", make: "Toyota", model: "RAV4", year: 2016, trim: "LE AWD",
+    price: 19900, mileage: 118000, bodyStyle: "SUV", transmission: "AUTOMATIC", fuelType: "GASOLINE", drivetrain: "AWD",
+    engine: "2.5L inline-4", horsepower: 176, exteriorColour: "Silver Sky", interiorColour: "Black", owners: 2,
+    features: ["Backup camera", "Bluetooth", "Heated seats", "Winter tires included"],
+    description: "Second owner, highway kilometres. Oil changed every 8,000 km with receipts. New brakes last fall.",
+    photos: ["1617469767053-d3b523a0b982"], daysAgo: 4,
+  },
+  {
+    seller: "peel", make: "Honda", model: "CR-V", year: 2017, trim: "EX AWD",
+    price: 22800, mileage: 96000, bodyStyle: "SUV", transmission: "AUTOMATIC", fuelType: "GASOLINE", drivetrain: "AWD",
+    engine: "1.5L turbo inline-4", horsepower: 190, exteriorColour: "Platinum White Pearl", interiorColour: "Black",
+    features: ["Sunroof", "Honda Sensing", "Apple CarPlay", "Heated seats"],
+    description: "Clean CR-V EX with the sunroof and Honda Sensing. Safety certified.",
+    photos: ["1519641471654-76ce0107ad1b"], daysAgo: 9,
+  },
+  {
+    seller: "lakeshore", make: "Mazda", model: "CX-5", year: 2018, trim: "GS AWD",
+    price: 23900, mileage: 72000, bodyStyle: "SUV", transmission: "AUTOMATIC", fuelType: "GASOLINE", drivetrain: "AWD",
+    engine: "2.5L inline-4", horsepower: 187, exteriorColour: "Snowflake White Pearl", interiorColour: "Black cloth", owners: 1,
+    features: ["Blind-spot monitoring", "Heated seats", "Power liftgate", "Apple CarPlay"],
+    description: "One-owner CX-5 GS, dealer serviced. Two sets of tires.",
+    photos: ["1643142311296-304953706775"], daysAgo: 2,
+  },
+  {
+    seller: "marcus", make: "Volkswagen", model: "Golf GTI", year: 2016, trim: "Autobahn",
+    price: 18900, mileage: 104000, bodyStyle: "HATCHBACK", transmission: "MANUAL", fuelType: "GASOLINE", drivetrain: "FWD",
+    engine: "2.0L turbo inline-4", horsepower: 220, exteriorColour: "Carbon Steel Grey", interiorColour: "Black leather", owners: 2,
+    features: ["6-speed manual", "Sunroof", "Fender audio", "Heated seats"],
+    description: "Mk7 GTI with a manual. Timing chain tensioner updated. Stock apart from all-weather mats.",
+    photos: ["1618767747322-64e376fd4826"], daysAgo: 6,
+  },
+  {
+    seller: "danielle", make: "Volkswagen", model: "Golf GTI", year: 2019, trim: "Rabbit Edition",
+    price: 24500, mileage: 58000, bodyStyle: "HATCHBACK", transmission: "AUTOMATIC", fuelType: "GASOLINE", drivetrain: "FWD",
+    engine: "2.0L turbo inline-4", horsepower: 228, exteriorColour: "Pure White", interiorColour: "Black / plaid", owners: 1,
+    features: ["DSG", "LED headlights", "Apple CarPlay", "Heated seats"],
+    description: "One-owner Rabbit Edition. DSG service done at 55,000 km.",
+    photos: ["1767949374162-5cbb31071b8f"], daysAgo: 3,
+  },
 ];

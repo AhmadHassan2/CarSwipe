@@ -11,6 +11,7 @@ type CompareState = {
   remove: (id: string) => void;
   replace: (oldId: string, newId: string) => void;
   clear: () => void;
+  setAll: (ids: string[]) => void;
 };
 
 export const useCompareStore = create<CompareState>()(
@@ -31,6 +32,7 @@ export const useCompareStore = create<CompareState>()(
       replace: (oldId, newId) =>
         set((s) => ({ ids: s.ids.includes(newId) ? s.ids : s.ids.map((x) => (x === oldId ? newId : x)) })),
       clear: () => set({ ids: [] }),
+      setAll: (ids) => set({ ids: [...new Set(ids)].slice(0, MAX_COMPARE) }),
     }),
     { name: "carswipe-compare", storage: createJSONStorage(() => localStorage) },
   ),

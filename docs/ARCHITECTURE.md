@@ -102,6 +102,15 @@ Server actions (`app/actions/*`) handle form posts: `loginAction`, `signupAction
 
 **Rate limiting.** `server/rate-limit.ts` is a fixed-window in-memory limiter keyed by user or IP. Set `DISABLE_RATE_LIMITS=true` in test environments.
 
+## Ask CarSwipe
+
+`/ask` streams one conversation turn per request from `POST /api/assistant` as Server-Sent Events (`text`, `status`, `search`, `compare`, `done`, `error`).
+
+- `src/server/assistant/agent.ts` runs a Claude Agent SDK `query()` using the developer's Claude Code login. Built-in tools are off (`tools: []`), settings sources are empty, the environment is minimal, and the session id is resumed so follow-ups keep context.
+- Claude has two in-process tools. `search_listings` (`src/server/services/assistant.ts`) applies hard requirements in Prisma before any limit, ranks with `rankVehicles`, and returns facts, `orderedIds` and a Browse link with caveats. `compare_listings` returns the specs and differences calculated in TypeScript (`compareNumbers`).
+- The pure logic (requirements vs preferences, exclusive budgets, Browse links, comparison maths) lives in `src/features/assistant/search.ts`, with tests in `tests/unit/assistant.test.ts`.
+- The feature is gated by `ASK_CARSWIPE_ENABLED` (`src/server/assistant/config.ts`), requires a signed-in user and is rate-limited. It's for local use only.
+
 ## Design system
 
 Design tokens live in `src/app/globals.css` as CSS variables, with a `.dark` override.

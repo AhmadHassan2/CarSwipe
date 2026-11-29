@@ -29,6 +29,8 @@ const nextConfig: NextConfig = {
   // classic dynamic rendering model rather than Cache Components for now.
   cacheComponents: false,
   poweredByHeader: false,
+  // The Agent SDK spawns the Claude Code binary from its own package folder, so it must not be bundled.
+  serverExternalPackages: ["@anthropic-ai/claude-agent-sdk"],
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "images.unsplash.com" },

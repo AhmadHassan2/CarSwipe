@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
 import { Scale, X } from "lucide-react";
@@ -46,8 +47,13 @@ function bestIds(row: Row, vehicles: CompareVehicle[]) {
   return new Set(vals.filter((x) => x.n === target).map((x) => x.id));
 }
 
-export function CompareView() {
+export function CompareView({ sharedIds }: { sharedIds?: string[] }) {
   const mounted = useMounted();
+  const setAll = useCompareStore((s) => s.setAll);
+  // A shared /compare?ids= link replaces the local list once, on arrival.
+  useEffect(() => {
+    if (sharedIds?.length) setAll(sharedIds);
+  }, [sharedIds, setAll]);
   const ids = useCompareStore((s) => s.ids);
   const remove = useCompareStore((s) => s.remove);
   const clear = useCompareStore((s) => s.clear);
