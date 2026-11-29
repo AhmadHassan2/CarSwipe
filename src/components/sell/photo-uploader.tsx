@@ -85,14 +85,14 @@ export function PhotoUploader({ value, onChange, error }: { value: Photo[]; onCh
         onDragLeave={() => setDragging(false)}
         onDrop={(e) => { e.preventDefault(); setDragging(false); if (e.dataTransfer.files.length) void addFiles(e.dataTransfer.files); }}
         className={cn(
-          "flex flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed px-6 py-8 text-center transition-colors",
+          "flex flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed px-6 py-8 text-center transition-colors",
           dragging ? "border-primary bg-muted" : "border-border",
           error && "border-destructive",
         )}
       >
         <ImagePlus className="size-8 text-muted-foreground" />
         <p className="text-sm font-medium">Drag photos here, or</p>
-        <button type="button" onClick={() => input.current?.click()} className="rounded-full border bg-surface px-4 py-1.5 text-sm font-medium hover:bg-muted">
+        <button type="button" onClick={() => input.current?.click()} className="rounded-md border bg-surface px-4 py-1.5 text-sm font-medium hover:bg-muted">
           Choose photos
         </button>
         <p className="text-xs text-muted-foreground">Up to {MAX_PHOTOS} photos · JPEG, PNG, WebP or HEIC · 10 MB each. Location data is removed.</p>
@@ -113,7 +113,7 @@ export function PhotoUploader({ value, onChange, error }: { value: Photo[]; onCh
           {value.map((photo, i) => (
             <li key={photo.url} className="group relative aspect-[4/3] overflow-hidden rounded-xl border bg-muted">
               <Image src={photo.url} alt={`Photo ${i + 1}`} fill sizes="240px" className="object-cover" />
-              {i === 0 && <span className="absolute top-2 left-2 rounded-full bg-zinc-900/85 px-2 py-0.5 text-[11px] font-semibold text-white">Cover</span>}
+              {i === 0 && <span className="absolute top-2 left-2 rounded-md bg-zinc-900/85 px-2 py-0.5 text-[11px] font-semibold text-white">Cover</span>}
               <button type="button" onClick={() => onChange(value.filter((_, j) => j !== i))} aria-label={`Remove photo ${i + 1}`} className="absolute top-2 right-2 flex size-7 items-center justify-center rounded-full bg-white/90 text-zinc-900 shadow-card hover:bg-white">
                 <X className="size-4" />
               </button>

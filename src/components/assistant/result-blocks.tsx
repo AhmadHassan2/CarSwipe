@@ -55,7 +55,7 @@ export function ShortlistBlock({ data }: { data: SearchResult }) {
         </ol>
       )}
       <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
-        <Button asChild variant="outline" size="sm" className="rounded-full">
+        <Button asChild variant="outline" size="sm">
           <Link href={toPath(data.browse.url)}>Open this search in CarSwipe <ArrowUpRight /></Link>
         </Button>
         {data.defaultsUsed.length > 0 && <p className="text-xs text-muted-foreground sm:text-right">{data.defaultsUsed.join(" ")}</p>}
@@ -128,7 +128,7 @@ export function CompareBlock({ data }: { data: CompareResult }) {
         <p className="text-xs text-muted-foreground">{data.unavailable.map((u) => u.reason).join(" · ")}</p>
       )}
       {data.compareUrl && (
-        <Button asChild variant="outline" size="sm" className="rounded-full">
+        <Button asChild variant="outline" size="sm">
           <Link href={toPath(data.compareUrl)}>Open comparison in CarSwipe <ArrowUpRight /></Link>
         </Button>
       )}

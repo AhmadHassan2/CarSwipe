@@ -18,11 +18,11 @@ export function ListingBadges({
   sellerType: string;
   className?: string;
 }) {
-  const pill = "inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold backdrop-blur";
+  const pill = "inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-xs font-semibold";
   return (
     <div className={cn("flex flex-wrap gap-1.5", className)}>
       {isNewListing(publishedAt) && (
-        <span className={cn(pill, "bg-brand-gradient text-white")}>
+        <span className={cn(pill, "bg-white text-zinc-900")}>
           New
         </span>
       )}

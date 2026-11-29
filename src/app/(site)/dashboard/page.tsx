@@ -27,7 +27,7 @@ const STATUS_STYLE: Record<string, string> = {
 
 function Stat({ label, value, hint }: { label: string; value: string; hint?: string }) {
   return (
-    <div className="rounded-2xl border bg-card p-4 shadow-card">
+    <div className="rounded-xl border bg-card p-4">
       <p className="text-sm text-muted-foreground">{label}</p>
       <p className="mt-1 text-2xl font-bold tracking-tight tabular-nums">{value}</p>
       {hint && <p className="text-xs text-muted-foreground">{hint}</p>}
@@ -48,7 +48,7 @@ export default async function DashboardPage() {
       <PageHeader
         title="Seller dashboard"
         description={<RatingSummaryInline average={rating.average} count={rating.count} className="text-sm" />}
-        actions={<Button asChild variant="brand" className="rounded-full"><Link href="/sell"><Plus /> New listing</Link></Button>}
+        actions={<Button asChild><Link href="/sell"><Plus /> New listing</Link></Button>}
       />
 
       {listings.length === 0 ? (
@@ -64,7 +64,7 @@ export default async function DashboardPage() {
 
           <div className="mt-6"><ViewsChart data={series} /></div>
 
-          <section className="mt-6 overflow-hidden rounded-2xl border bg-card shadow-card" aria-labelledby="listings-title">
+          <section className="mt-6 overflow-hidden rounded-xl border bg-card" aria-labelledby="listings-title">
             <h2 id="listings-title" className="border-b px-5 py-4 font-semibold">Your listings</h2>
             <ul className="divide-y">
               {listings.map((l) => {
@@ -77,7 +77,7 @@ export default async function DashboardPage() {
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
                         <Link href={l.status === "DRAFT" ? `/sell/${l.id}/edit` : `/vehicles/${l.id}`} className="truncate font-medium hover:underline">{title}</Link>
-                        <span className={cn("rounded-full px-2 py-0.5 text-[11px] font-semibold", STATUS_STYLE[l.status])}>{STATUS_LABELS[l.status]}</span>
+                        <span className={cn("rounded-md px-2 py-0.5 text-[11px] font-semibold", STATUS_STYLE[l.status])}>{STATUS_LABELS[l.status]}</span>
                       </div>
                       <p className="text-sm text-muted-foreground">{formatPrice(l.price)}{l.trim ? ` · ${l.trim}` : ""}</p>
                       <p className="mt-0.5 text-xs text-muted-foreground tabular-nums">

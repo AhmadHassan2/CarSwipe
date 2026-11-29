@@ -20,7 +20,7 @@ const buttonVariants = cva(
         link: "text-primary underline-offset-4 hover:underline",
         /** Purple-to-pink gradient, reserved for the main action on a screen. */
         brand:
-          "bg-brand-gradient text-white shadow-[0_8px_20px_-10px_rgb(123_63_228/0.7)] hover:brightness-110",
+          "bg-brand-gradient text-white hover:brightness-110",
       },
       size: {
         default:

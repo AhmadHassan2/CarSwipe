@@ -48,7 +48,7 @@ function Field({ name, label, hint, error, className, children }: { name: string
 
 function Section({ title, description, children }: { title: string; description?: string; children: React.ReactNode }) {
   return (
-    <section className="rounded-2xl border bg-card p-5 shadow-card sm:p-6">
+    <section className="rounded-xl border bg-card p-5 sm:p-6">
       <h2 className="text-lg font-semibold">{title}</h2>
       {description && <p className="mt-0.5 text-sm text-muted-foreground">{description}</p>}
       <div className="mt-5">{children}</div>
@@ -209,7 +209,7 @@ export function ListingForm({ vehicleId, initial, status }: { vehicleId?: string
                   {field.value.length > 0 && (
                     <ul className="flex flex-wrap gap-2 pt-2">
                       {field.value.map((f) => (
-                        <li key={f} className="flex items-center gap-1 rounded-full border bg-muted py-1 pr-1.5 pl-3 text-sm">
+                        <li key={f} className="flex items-center gap-1 rounded-md border bg-muted py-1 pr-1.5 pl-3 text-sm">
                           {f}
                           <button type="button" onClick={() => field.onChange(field.value.filter((x) => x !== f))} aria-label={`Remove ${f}`} className="rounded-full p-0.5 hover:bg-background"><X className="size-3.5" /></button>
                         </li>
@@ -218,7 +218,7 @@ export function ListingForm({ vehicleId, initial, status }: { vehicleId?: string
                   )}
                   <div className="flex flex-wrap gap-1.5 pt-2">
                     {FEATURE_SUGGESTIONS.filter((s) => !field.value.includes(s)).slice(0, 8).map((s) => (
-                      <button key={s} type="button" onClick={() => add(s)} className="rounded-full border border-dashed px-2.5 py-1 text-xs text-muted-foreground hover:border-foreground/30 hover:text-foreground">+ {s}</button>
+                      <button key={s} type="button" onClick={() => add(s)} className="rounded-md border border-dashed px-2.5 py-1 text-xs text-muted-foreground hover:border-foreground/30 hover:text-foreground">+ {s}</button>
                     ))}
                   </div>
                 </Field>

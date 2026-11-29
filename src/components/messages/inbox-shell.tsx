@@ -33,7 +33,7 @@ export function InboxShell({
   }
   return (
     <div className="mx-auto max-w-7xl px-0 sm:px-6 sm:py-6">
-      <div className="grid h-[calc(100dvh-8rem)] overflow-hidden border-y bg-card sm:h-[calc(100dvh-7rem)] sm:rounded-2xl sm:border md:grid-cols-[20rem_1fr] md:h-[calc(100dvh-8rem)]">
+      <div className="grid h-[calc(100dvh-8rem)] overflow-hidden border-y bg-card sm:h-[calc(100dvh-7rem)] sm:rounded-xl sm:border md:grid-cols-[20rem_1fr] md:h-[calc(100dvh-8rem)]">
         <aside className={cn("min-h-0 overflow-y-auto border-r", activeId && "hidden md:block")}>
           <h1 className="sticky top-0 z-10 border-b bg-card px-4 py-3 text-lg font-semibold">Messages</h1>
           <ConversationList conversations={conversations} activeId={activeId} viewerId={viewerId} />

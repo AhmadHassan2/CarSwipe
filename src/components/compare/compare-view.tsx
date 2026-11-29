@@ -85,7 +85,7 @@ export function CompareView({ sharedIds }: { sharedIds?: string[] }) {
         <p className="text-sm text-muted-foreground">{vehicles.length} of 4 cars{vehicles.length === 1 && " · add another to compare"}</p>
         <Button variant="ghost" size="sm" onClick={clear}>Clear all</Button>
       </div>
-      <div className="overflow-x-auto rounded-2xl border bg-card">
+      <div className="overflow-x-auto rounded-xl border bg-card">
         <table className="w-full min-w-[640px] border-collapse text-sm">
           <caption className="sr-only">Vehicle comparison</caption>
           <thead>

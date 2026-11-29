@@ -31,7 +31,7 @@ export default async function SavedPage({ searchParams }: PageProps<"/saved">) {
       <PageHeader
         title="My Garage"
         description={`${items.length} saved ${items.length === 1 ? "car" : "cars"}`}
-        actions={<Button asChild variant="outline" className="rounded-full"><Link href="/compare"><Scale /> Compare</Link></Button>}
+        actions={<Button asChild variant="outline"><Link href="/compare"><Scale /> Compare</Link></Button>}
       />
       <Suspense><SavedToolbar /></Suspense>
       <SavedGrid items={items} filtered={Boolean(q || bodyStyle)} />

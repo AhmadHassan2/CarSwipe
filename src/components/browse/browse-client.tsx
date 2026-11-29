@@ -49,7 +49,7 @@ export function BrowseControls({ makes, total, children }: { makes: { make: stri
   return (
     <div className="grid gap-8 lg:grid-cols-[17rem_1fr]">
       <aside className="hidden lg:block">
-        <div className="sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto rounded-2xl border bg-card p-5 shadow-card">
+        <div className="sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto rounded-xl border bg-card p-5">
           <p className="mb-4 flex items-center justify-between font-semibold">Filters {active > 0 && <span className="text-xs font-normal text-muted-foreground">{active} applied</span>}</p>
           {panel}
         </div>
@@ -59,7 +59,7 @@ export function BrowseControls({ makes, total, children }: { makes: { make: stri
         <div className="mb-5 flex flex-wrap items-center gap-3">
           <div className="relative min-w-52 flex-1">
             <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
-            <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search make, model, city…" className="h-10 rounded-full pl-9" aria-label="Search listings" />
+            <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search make, model, city…" className="h-10 pl-9" aria-label="Search listings" />
             {query && (
               <button onClick={() => setQuery("")} aria-label="Clear search" className="absolute top-1/2 right-3 -translate-y-1/2 text-muted-foreground hover:text-foreground">
                 <X className="size-4" />
@@ -68,7 +68,7 @@ export function BrowseControls({ makes, total, children }: { makes: { make: stri
           </div>
           <Sheet>
             <SheetTrigger asChild>
-              <Button variant="outline" className="rounded-full lg:hidden">
+              <Button variant="outline" className=" lg:hidden">
                 <SlidersHorizontal /> Filters{active > 0 && ` (${active})`}
               </Button>
             </SheetTrigger>
@@ -78,7 +78,7 @@ export function BrowseControls({ makes, total, children }: { makes: { make: stri
             </SheetContent>
           </Sheet>
           <Select value={filters.sort ?? "newest"} onValueChange={(v) => apply({ sort: v as SortOption })}>
-            <SelectTrigger className="w-44 rounded-full" aria-label="Sort by"><SelectValue /></SelectTrigger>
+            <SelectTrigger className="w-44" aria-label="Sort by"><SelectValue /></SelectTrigger>
             <SelectContent>
               {Object.entries(SORT_OPTIONS).map(([k, label]) => <SelectItem key={k} value={k}>{label}</SelectItem>)}
             </SelectContent>

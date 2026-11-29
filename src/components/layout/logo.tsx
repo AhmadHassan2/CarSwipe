@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 
+/** Same artwork as src/app/icon.svg: a car on the brand gradient card. */
 export function LogoMark({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 32 32" aria-hidden="true" className={cn("size-8", className)}>
@@ -10,17 +11,15 @@ export function LogoMark({ className }: { className?: string }) {
           <stop offset="100%" stopColor="#D9549A" />
         </linearGradient>
       </defs>
-      <rect x="9" y="3" width="18" height="24" rx="5" fill="#7B3FE4" opacity="0.25" transform="rotate(12 18 15)" />
-      <rect x="5" y="5" width="18" height="24" rx="5" fill="url(#cs-brand)" />
-      <path
-        d="M9.2 20.2h9.6m-9.9-1.7.9-2.7c.3-.8 1-1.3 1.8-1.3h5.2c.8 0 1.5.5 1.8 1.3l.9 2.7m-10.6 0v2.4m10.6-2.4v2.4"
-        stroke="white"
-        strokeWidth="1.7"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        fill="none"
-      />
-      <circle cx="11.4" cy="10.4" r="1.3" fill="white" />
+      <rect x="1" y="1" width="30" height="30" rx="8" fill="url(#cs-brand)" />
+      <g transform="translate(0 -1.7)">
+        <path fill="#fff" d="M5 21v-2.6c0-.9.6-1.6 1.4-1.8l3.2-.8 2.9-3.3c.5-.6 1.3-1 2.1-1h5.2c.8 0 1.6.4 2.1 1l2.7 3.3 2.2.6c.8.2 1.3.9 1.3 1.7V21c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1Z" />
+        <path fill="url(#cs-brand)" d="M12.7 16.2l2-2.4c.2-.3.6-.4.9-.4h2.2v2.8Zm6.6 0v-2.8h1.5c.4 0 .7.1.9.4l1.9 2.4Z" />
+        <circle cx="10.5" cy="22" r="2.7" fill="#1C1C1F" />
+        <circle cx="10.5" cy="22" r="1" fill="#fff" />
+        <circle cx="21.5" cy="22" r="2.7" fill="#1C1C1F" />
+        <circle cx="21.5" cy="22" r="1" fill="#fff" />
+      </g>
     </svg>
   );
 }

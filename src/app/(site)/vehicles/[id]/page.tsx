@@ -81,7 +81,7 @@ export default async function VehiclePage({ params }: PageProps<"/vehicles/[id]"
 
           <section>
             <h2 className="mb-3 text-xl font-semibold">Specifications</h2>
-            <dl className="grid gap-px overflow-hidden rounded-2xl border bg-border sm:grid-cols-2">
+            <dl className="grid gap-px overflow-hidden rounded-xl border bg-border sm:grid-cols-2">
               {specs.filter(([, val]) => val !== null && val !== undefined && val !== "").map(([label, val]) => (
                 <div key={label} className="flex justify-between gap-4 bg-card px-4 py-3">
                   <dt className="text-muted-foreground">{label}</dt>
@@ -114,9 +114,9 @@ export default async function VehiclePage({ params }: PageProps<"/vehicles/[id]"
         </div>
 
         <aside className="space-y-4 lg:sticky lg:top-20 lg:self-start">
-          <div className="rounded-2xl border bg-card p-5 shadow-card">
+          <div className="rounded-xl border bg-card p-5">
             {unavailable && (
-              <p className="mb-3 inline-block rounded-full bg-foreground px-3 py-1 text-xs font-semibold text-background">
+              <p className="mb-3 inline-block rounded-md bg-foreground px-3 py-1 text-xs font-semibold text-background">
                 {v.status === "SOLD" ? "Sold" : v.status === "PENDING" ? "Sale pending" : "Not published"}
               </p>
             )}
@@ -135,7 +135,7 @@ export default async function VehiclePage({ params }: PageProps<"/vehicles/[id]"
             <div className="mt-4"><ContactSeller vehicleId={v.id} title={title} isOwner={isOwner} unavailable={unavailable} /></div>
           </div>
 
-          <div className="flex items-center gap-3 rounded-2xl border bg-card p-4">
+          <div className="flex items-center gap-3 rounded-xl border bg-card p-4">
             <UserAvatar name={sellerName} image={v.seller.image} className="size-11" />
             <div className="min-w-0">
               <p className="truncate font-medium">{sellerName}</p>

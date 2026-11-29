@@ -34,17 +34,17 @@ export function SavedToolbar() {
     <div className="mb-6 flex flex-wrap gap-3">
       <div className="relative min-w-52 flex-1">
         <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
-        <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search your garage" className="h-10 rounded-full pl-9" aria-label="Search saved cars" />
+        <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search your garage" className="h-10 pl-9" aria-label="Search saved cars" />
       </div>
       <Select value={params.get("bodyStyle") ?? "all"} onValueChange={(v) => set("bodyStyle", v === "all" ? undefined : v)}>
-        <SelectTrigger className="w-40 rounded-full" aria-label="Body style"><SelectValue /></SelectTrigger>
+        <SelectTrigger className="w-40" aria-label="Body style"><SelectValue /></SelectTrigger>
         <SelectContent>
           <SelectItem value="all">All body styles</SelectItem>
           {BODY_STYLES.map((b) => <SelectItem key={b} value={b}>{BODY_STYLE_LABELS[b]}</SelectItem>)}
         </SelectContent>
       </Select>
       <Select value={params.get("sort") ?? "saved_desc"} onValueChange={(v) => set("sort", v === "saved_desc" ? undefined : v)}>
-        <SelectTrigger className="w-44 rounded-full" aria-label="Sort"><SelectValue /></SelectTrigger>
+        <SelectTrigger className="w-44" aria-label="Sort"><SelectValue /></SelectTrigger>
         <SelectContent>
           {Object.entries(SORTS).map(([k, label]) => <SelectItem key={k} value={k}>{label}</SelectItem>)}
         </SelectContent>

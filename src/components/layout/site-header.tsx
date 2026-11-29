@@ -32,7 +32,7 @@ export function SiteHeader({ askEnabled = false }: { askEnabled?: boolean }) {
                 href={link.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "relative rounded-full px-3.5 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground",
+                  "relative rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground",
                   active && "bg-muted text-foreground hover:text-foreground",
                 )}
               >
@@ -51,7 +51,7 @@ export function SiteHeader({ askEnabled = false }: { askEnabled?: boolean }) {
           </div>
           {viewer ? (
             <>
-              <Button asChild size="sm" variant="brand" className="hidden rounded-full sm:inline-flex">
+              <Button asChild size="sm" variant="outline" className="hidden sm:inline-flex">
                 <Link href="/sell"><Plus /> Sell your car</Link>
               </Button>
               <NotificationsMenu />
@@ -59,10 +59,10 @@ export function SiteHeader({ askEnabled = false }: { askEnabled?: boolean }) {
             </>
           ) : (
             <>
-              <Button asChild variant="ghost" size="sm" className="rounded-full">
+              <Button asChild variant="ghost" size="sm">
                 <Link href="/login">Sign in</Link>
               </Button>
-              <Button asChild size="sm" variant="brand" className="rounded-full">
+              <Button asChild size="sm">
                 <Link href="/signup">Get started</Link>
               </Button>
             </>

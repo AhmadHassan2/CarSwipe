@@ -36,7 +36,7 @@ export function Gallery({ images, title }: { images: { id: string; imageUrl: str
                 {d < 0 ? <ChevronLeft /> : <ChevronRight />}
               </button>
             ))}
-            <span className="absolute right-3 bottom-3 rounded-full bg-zinc-900/80 px-2.5 py-1 text-xs font-medium text-white">{index + 1} / {count}</span>
+            <span className="absolute right-3 bottom-3 rounded-md bg-zinc-900/80 px-2.5 py-1 text-xs font-medium text-white">{index + 1} / {count}</span>
           </>
         )}
       </div>

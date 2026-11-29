@@ -1,102 +1,105 @@
 import Link from "next/link";
-import { ArrowRight, Heart, MessageCircle, Scale } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { VehicleGrid } from "@/components/vehicles/vehicle-card";
 import { HeroSwipeDemo } from "@/components/landing/hero-swipe-demo";
-import { getFeaturedVehicles } from "@/server/services/vehicles";
+import { getFeaturedVehicles, getMarketStats } from "@/server/services/vehicles";
 import { BODY_STYLE_LABELS } from "@/features/vehicles/constants";
-import { formatKm, formatPrice, vehicleTitle } from "@/lib/format";
-
-const STEPS = [
-  { icon: Heart, title: "Swipe to save", body: "Swipe right on cars you like and left on the ones you don't. Every like lands in your garage." },
-  { icon: Scale, title: "Compare side by side", body: "Line up to four cars and see price, mileage and specs together." },
-  { icon: MessageCircle, title: "Talk to the seller", body: "Message dealers and private sellers directly, without sharing your number." },
-];
-
-const BODY_SHORTCUTS = ["SUV", "SEDAN", "COUPE", "TRUCK", "HATCHBACK", "WAGON"] as const;
+import { formatKm, formatNumber, formatPrice, vehicleTitle } from "@/lib/format";
 
 export default async function HomePage() {
-  const featured = await getFeaturedVehicles(8);
+  const [featured, stats] = await Promise.all([getFeaturedVehicles(8), getMarketStats()]);
 
   return (
     <>
-      <section className="relative overflow-hidden">
-        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 py-14 sm:px-6 md:py-20 lg:grid-cols-2">
-          <div>
-            <h1 className="text-4xl font-bold tracking-tight text-balance sm:text-5xl lg:text-6xl">
-              Find your next ride, <span className="text-muted-foreground">one swipe at a time.</span>
-            </h1>
-            <p className="mt-5 max-w-lg text-lg text-muted-foreground">
-              Skip the endless scrolling. CarSwipe learns what you like and shows you cars that fit your budget, style and commute.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Button asChild size="lg" variant="brand" className="h-12 rounded-full px-6 text-base">
-                <Link href="/swipe">Start swiping <ArrowRight /></Link>
-              </Button>
-              <Button asChild size="lg" variant="outline" className="h-12 rounded-full px-6 text-base">
-                <Link href="/browse">Browse all cars</Link>
-              </Button>
-            </div>
-            <div className="mt-8 flex flex-wrap gap-2">
-              {BODY_SHORTCUTS.map((b) => (
-                <Link key={b} href={`/browse?bodyStyles=${b}`} className="rounded-full border bg-surface px-3.5 py-1.5 text-sm text-muted-foreground transition-colors hover:border-foreground/30 hover:text-foreground">
-                  {BODY_STYLE_LABELS[b]}
-                </Link>
-              ))}
-            </div>
+      <section className="mx-auto grid max-w-7xl items-center gap-12 px-4 pt-12 pb-16 sm:px-6 md:pt-16 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
+        <div>
+          <p className="text-sm font-medium text-muted-foreground">{formatNumber(stats.active)} cars for sale across the Greater Toronto Area</p>
+          <h1 className="mt-4 text-4xl font-bold sm:text-5xl lg:text-6xl">Find your next car, one swipe at a time.</h1>
+          <p className="mt-5 max-w-lg text-lg text-muted-foreground">
+            Swipe right to save a car and left to pass. Each swipe reorders what comes next by your budget, the brands you like and how far you’ll drive.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Button asChild size="lg" variant="brand" className="h-12 px-6 text-base">
+              <Link href="/swipe">Start swiping <ArrowRight /></Link>
+            </Button>
+            <Button asChild size="lg" variant="outline" className="h-12 px-6 text-base">
+              <Link href="/browse">Browse all cars</Link>
+            </Button>
           </div>
-
-          <HeroSwipeDemo
-            cars={featured.slice(0, 8).map((v) => ({
-              id: v.id,
-              title: vehicleTitle(v),
-              trim: v.trim,
-              price: formatPrice(v.price),
-              km: formatKm(v.mileage),
-              image: v.images[0]?.imageUrl ?? null,
-            }))}
-          />
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
-        <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">How CarSwipe works</h2>
-        <div className="mt-8 grid gap-5 md:grid-cols-3">
-          {STEPS.map((s, i) => (
-            <div key={s.title} className="rounded-2xl border bg-card p-6 shadow-card">
-              <div className="mb-4 flex items-center gap-3">
-                <span className="flex size-11 items-center justify-center rounded-xl bg-muted text-foreground"><s.icon className="size-5" /></span>
-                <span className="text-sm font-semibold text-muted-foreground">Step {i + 1}</span>
+          <dl className="mt-10 grid max-w-md grid-cols-3 divide-x border-y py-4">
+            {[
+              [formatNumber(stats.active), "cars listed"],
+              [formatNumber(stats.sellers), "sellers"],
+              [formatNumber(stats.cities), "cities"],
+            ].map(([value, label]) => (
+              <div key={label} className="px-4 first:pl-0">
+                <dt className="sr-only">{label}</dt>
+                <dd className="font-heading text-2xl font-semibold tabular-nums">{value}</dd>
+                <dd className="text-sm text-muted-foreground">{label}</dd>
               </div>
-              <h3 className="text-lg font-semibold">{s.title}</h3>
-              <p className="mt-1 text-sm text-muted-foreground">{s.body}</p>
-            </div>
-          ))}
+            ))}
+          </dl>
         </div>
+
+        <HeroSwipeDemo
+          cars={featured.slice(0, 8).map((v) => ({
+            id: v.id,
+            title: vehicleTitle(v),
+            trim: v.trim,
+            price: formatPrice(v.price),
+            km: formatKm(v.mileage),
+            image: v.images[0]?.imageUrl ?? null,
+          }))}
+        />
       </section>
+
+      {stats.bodyStyles.length > 0 && (
+        <section className="border-t">
+          <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
+            <h2 className="text-2xl font-bold sm:text-3xl">Shop by body style</h2>
+            <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-[repeat(auto-fit,minmax(9rem,1fr))]">
+              {stats.bodyStyles.map((b) => (
+                <li key={b.bodyStyle}>
+                  <Link
+                    href={`/browse?bodyStyles=${b.bodyStyle}`}
+                    className="block h-full rounded-xl border bg-card p-4 transition-colors hover:border-foreground/25"
+                  >
+                    <span className="block font-semibold">{BODY_STYLE_LABELS[b.bodyStyle]}</span>
+                    <span className="mt-1 block text-sm text-muted-foreground tabular-nums">{b.count} {b.count === 1 ? "car" : "cars"}</span>
+                    <span className="block text-sm text-muted-foreground tabular-nums">from {formatPrice(b.fromPrice)}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
 
       {featured.length > 0 && (
-        <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
+        <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
           <div className="mb-6 flex items-end justify-between gap-4">
             <div>
-              <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">Popular right now</h2>
-              <p className="mt-1 text-muted-foreground">The most-saved cars on CarSwipe this week.</p>
+              <h2 className="text-2xl font-bold sm:text-3xl">Most saved this week</h2>
+              <p className="mt-1 text-muted-foreground">The cars buyers on CarSwipe are hearting most.</p>
             </div>
-            <Button asChild variant="ghost" className="rounded-full text-foreground">
-              <Link href="/browse">See all <ArrowRight /></Link>
+            <Button asChild variant="ghost">
+              <Link href="/browse">See all {formatNumber(stats.active)} <ArrowRight /></Link>
             </Button>
           </div>
           <VehicleGrid vehicles={featured} />
         </section>
       )}
 
-      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
-        <div className="flex flex-col items-start gap-6 overflow-hidden rounded-3xl bg-brand-gradient p-8 text-white sm:p-12 md:flex-row md:items-center md:justify-between">
+      <section className="border-t">
+        <div className="mx-auto grid max-w-7xl gap-8 px-4 py-14 sm:px-6 md:grid-cols-[1fr_auto] md:items-center">
           <div>
             <h2 className="text-2xl font-bold sm:text-3xl">Selling a car?</h2>
-            <p className="mt-2 max-w-md text-white/85">List it in minutes and put it in front of buyers who are already swiping for something like it.</p>
+            <p className="mt-2 max-w-xl text-muted-foreground">
+              Listing is free. Add up to 20 photos, set your price, and buyers whose budget and style match your car see it in their swipe deck. They message you in the app, so your number stays private.
+            </p>
           </div>
-          <Button asChild size="lg" className="h-12 rounded-full bg-white px-6 text-base text-[#1c1c1f] hover:bg-white/90">
+          <Button asChild size="lg" variant="outline" className="h-12 px-6 text-base">
             <Link href="/sell">List your car <ArrowRight /></Link>
           </Button>
         </div>

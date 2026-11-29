@@ -22,7 +22,7 @@ function PasswordInput({ id, autoComplete, invalid }: { id: string; autoComplete
   const [show, setShow] = useState(false);
   return (
     <div className="relative">
-      <Input id={id} name={id} type={show ? "text" : "password"} autoComplete={autoComplete} required aria-invalid={invalid} aria-describedby={invalid ? `${id}-error` : undefined} className="pr-10" />
+      <Input id={id} name={id} type={show ? "text" : "password"} autoComplete={autoComplete} required aria-invalid={invalid} aria-describedby={invalid ? `${id}-error` : undefined} className="h-11 pr-10" />
       <button type="button" onClick={() => setShow((s) => !s)} aria-label={show ? "Hide password" : "Show password"} className="absolute top-1/2 right-3 -translate-y-1/2 text-muted-foreground hover:text-foreground">
         {show ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
       </button>
@@ -46,13 +46,13 @@ export function LoginForm({ callbackUrl, googleEnabled, notice }: { callbackUrl?
   const [state, action, pending] = useActionState<AuthState, FormData>(loginAction, {});
   return (
     <>
-      <h1 className="text-2xl font-bold tracking-tight">Welcome back</h1>
-      <p className="mt-1 mb-6 text-sm text-muted-foreground">Sign in to see your garage and messages.</p>
+      <h2 className="text-2xl font-bold">Sign in</h2>
+      <p className="mt-1 mb-6 text-muted-foreground">Use the email you signed up with.</p>
       {notice && <p className="mb-4 rounded-lg bg-muted p-3 text-sm">{notice}</p>}
       <form action={action} className="space-y-4">
         <input type="hidden" name="callbackUrl" value={callbackUrl ?? ""} />
         <Field id="email" label="Email">
-          <Input id="email" name="email" type="email" autoComplete="email" required defaultValue={state.values?.email} />
+          <Input id="email" name="email" type="email" autoComplete="email" required defaultValue={state.values?.email} className="h-11" />
         </Field>
         <Field id="password" label="Password">
           <PasswordInput id="password" autoComplete="current-password" />
@@ -75,14 +75,14 @@ export function SignupForm({ googleEnabled }: { googleEnabled: boolean }) {
   const e = state.fieldErrors ?? {};
   return (
     <>
-      <h1 className="text-2xl font-bold tracking-tight">Create your account</h1>
-      <p className="mt-1 mb-6 text-sm text-muted-foreground">Save cars, compare them and message sellers.</p>
+      <h2 className="text-2xl font-bold">Create your account</h2>
+      <p className="mt-1 mb-6 text-muted-foreground">Save cars, compare them and message sellers.</p>
       <form action={action} className="space-y-4" noValidate>
         <Field id="name" label="Full name" error={e.name}>
-          <Input id="name" name="name" autoComplete="name" required defaultValue={state.values?.name} aria-invalid={!!e.name} aria-describedby={e.name ? "name-error" : undefined} />
+          <Input id="name" name="name" autoComplete="name" required defaultValue={state.values?.name} className="h-11" aria-invalid={!!e.name} aria-describedby={e.name ? "name-error" : undefined} />
         </Field>
         <Field id="email" label="Email" error={e.email}>
-          <Input id="email" name="email" type="email" autoComplete="email" required defaultValue={state.values?.email} aria-invalid={!!e.email} aria-describedby={e.email ? "email-error" : undefined} />
+          <Input id="email" name="email" type="email" autoComplete="email" required defaultValue={state.values?.email} className="h-11" aria-invalid={!!e.email} aria-describedby={e.email ? "email-error" : undefined} />
         </Field>
         <Field id="password" label="Password" error={e.password}>
           <PasswordInput id="password" autoComplete="new-password" invalid={!!e.password} />

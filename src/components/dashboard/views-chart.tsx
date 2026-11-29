@@ -23,7 +23,7 @@ export function ViewsChart({ data }: { data: Point[] }) {
   const [asTable, setAsTable] = useState(false);
   const total = data.reduce((a, b) => a + b.count, 0);
   return (
-    <section className="rounded-2xl border bg-card p-5 shadow-card" aria-labelledby="views-title">
+    <section className="rounded-xl border bg-card p-5" aria-labelledby="views-title">
       <div className="mb-4 flex items-start justify-between gap-3">
         <div>
           <h2 id="views-title" className="font-semibold">Listing views</h2>

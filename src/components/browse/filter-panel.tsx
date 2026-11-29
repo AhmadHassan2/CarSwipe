@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { Slider } from "@/components/ui/slider";
@@ -48,7 +48,11 @@ function CheckList<T extends string>({ values, labels, selected, onToggle }: { v
   );
 }
 
+const MAKES_PREVIEW = 8;
+
 export function FilterPanel({ filters, makes, onChange, onClear }: Props) {
+  // A chosen make beyond the preview keeps the full list open so it stays visible.
+  const [showAllMakes, setShowAllMakes] = useState(() => makes.slice(MAKES_PREVIEW).some((m) => filters.makes?.includes(m.make)));
   const priceRange: [number, number] = [filters.minPrice ?? 0, filters.maxPrice ?? PRICE_CEILING];
   const mileMax = filters.maxMileage ?? MILEAGE_CEILING;
   const years = useMemo(() => Array.from({ length: new Date().getFullYear() - 1989 + 1 }, (_, i) => new Date().getFullYear() + 1 - i), []);
@@ -66,15 +70,20 @@ export function FilterPanel({ filters, makes, onChange, onClear }: Props) {
       </Section>
 
       <Section title="Make">
-        <div className="grid max-h-56 gap-2 overflow-y-auto pr-1">
-          {makes.map(({ make, count }) => (
+        <div className="grid gap-2">
+          {(showAllMakes ? makes : makes.slice(0, MAKES_PREVIEW)).map(({ make, count }) => (
             <Label key={make} className="flex cursor-pointer items-center gap-2.5 font-normal">
               <Checkbox checked={filters.makes?.includes(make) ?? false} onCheckedChange={() => onChange({ makes: toggle(filters.makes, make), models: undefined })} />
               <span className="flex-1">{make}</span>
-              <span className="text-xs text-muted-foreground">{count}</span>
+              <span className="text-xs text-muted-foreground tabular-nums">{count}</span>
             </Label>
           ))}
         </div>
+        {makes.length > MAKES_PREVIEW && (
+          <button type="button" onClick={() => setShowAllMakes((v) => !v)} aria-expanded={showAllMakes} className="text-sm font-medium text-primary hover:underline">
+            {showAllMakes ? "Show fewer" : `Show all ${makes.length} makes`}
+          </button>
+        )}
       </Section>
 
       <Section title="Body style">

@@ -197,7 +197,7 @@ export function AskChat() {
           e.preventDefault();
           void send(draft);
         }}
-        className="sticky bottom-16 flex items-end gap-2 rounded-2xl border bg-card p-2 shadow-card md:bottom-4"
+        className="sticky bottom-16 flex items-end gap-2 rounded-xl border bg-card p-2 md:bottom-4"
       >
         <Textarea
           value={draft}

@@ -43,7 +43,7 @@ export function SearchCommand({ variant = "bar" }: { variant?: "bar" | "icon" })
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="flex h-9 w-56 items-center gap-2 rounded-full border bg-surface px-3 text-sm text-muted-foreground transition-colors hover:border-foreground/30 hover:text-foreground"
+          className="flex h-9 w-56 items-center gap-2 rounded-lg border bg-surface px-3 text-sm text-muted-foreground transition-colors hover:border-foreground/30 hover:text-foreground"
         >
           <Search className="size-4" />
           <span className="flex-1 text-left">Search cars</span>
