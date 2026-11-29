@@ -34,7 +34,9 @@ export function VehicleImage({
       alt={alt}
       fill
       sizes={sizes}
-      priority={priority}
+      // Next 16 deprecates `priority`; above-the-fold images load eagerly at high priority instead.
+      loading={priority ? "eager" : undefined}
+      fetchPriority={priority ? "high" : undefined}
       draggable={false}
       onError={() => setFailed(true)}
       className={cn("object-cover", className)}

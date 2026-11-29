@@ -21,7 +21,7 @@ function Chip({ selected, onClick, children }: { selected: boolean; onClick: () 
       onClick={onClick}
       aria-pressed={selected}
       className={cn(
-        "flex items-center gap-1.5 rounded-full border px-4 py-2 text-sm font-medium transition-colors",
+        "flex items-center gap-1.5 rounded-md border px-4 py-2 text-sm font-medium transition-colors",
         selected ? "border-primary bg-primary text-primary-foreground" : "bg-surface hover:border-foreground/30",
       )}
     >
@@ -94,7 +94,7 @@ export function OnboardingFlow({ name }: { name: string | null }) {
     <div>
       <p className="text-sm text-muted-foreground">Welcome{name ? `, ${name.split(" ")[0]}` : ""}. Step {step + 1} of {steps.length}</p>
       <Progress value={((step + 1) / steps.length) * 100} className="mt-2 mb-6 h-1.5" aria-label="Setup progress" />
-      <h1 className="text-2xl font-bold tracking-tight">{current.title}</h1>
+      <h2 className="text-2xl font-bold">{current.title}</h2>
       <p className="mt-1 mb-5 text-sm text-muted-foreground">{current.hint}</p>
       {current.body}
       <div className="mt-8 flex items-center justify-between gap-3">

@@ -11,11 +11,11 @@ export function Pagination({ page, pageCount, filters, basePath }: { page: numbe
   };
   return (
     <nav aria-label="Pagination" className="mt-10 flex items-center justify-center gap-3">
-      <Button asChild variant="outline" size="sm" className="rounded-full" disabled={page <= 1}>
+      <Button asChild variant="outline" size="sm" disabled={page <= 1}>
         {page > 1 ? <Link href={href(page - 1)} rel="prev"><ChevronLeft /> Previous</Link> : <span><ChevronLeft /> Previous</span>}
       </Button>
       <span className="text-sm text-muted-foreground">Page {page} of {pageCount}</span>
-      <Button asChild variant="outline" size="sm" className="rounded-full" disabled={page >= pageCount}>
+      <Button asChild variant="outline" size="sm" disabled={page >= pageCount}>
         {page < pageCount ? <Link href={href(page + 1)} rel="next">Next <ChevronRight /></Link> : <span>Next <ChevronRight /></span>}
       </Button>
     </nav>

@@ -17,7 +17,7 @@ export function SwipeFilters({ filters, makes }: { filters: VehicleFilters; make
   return (
     <Sheet>
       <SheetTrigger asChild>
-        <Button variant="outline" className="rounded-full"><SlidersHorizontal /> Filters{active > 0 && ` (${active})`}</Button>
+        <Button variant="outline"><SlidersHorizontal /> Filters{active > 0 && ` (${active})`}</Button>
       </SheetTrigger>
       <SheetContent side="right" className="w-[min(22rem,90vw)] overflow-y-auto p-5">
         <SheetHeader className="p-0 pb-4"><SheetTitle>Swipe filters</SheetTitle></SheetHeader>

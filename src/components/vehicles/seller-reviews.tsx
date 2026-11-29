@@ -103,7 +103,7 @@ export function SellerReviews({
       </div>
 
       {editing && (
-        <form onSubmit={(e) => { e.preventDefault(); if (rating) submit(); }} className="mb-6 space-y-3 rounded-2xl border bg-card p-4">
+        <form onSubmit={(e) => { e.preventDefault(); if (rating) submit(); }} className="mb-6 space-y-3 rounded-xl border bg-card p-4">
           <p className="text-sm font-medium">How was your experience with {sellerName}?</p>
           <StarInput value={rating} onChange={setRating} />
           <Textarea value={comment} onChange={(e) => setComment(e.target.value)} maxLength={1000} rows={3} placeholder="Optional: what went well, or what could be better?" aria-label="Review comment" />
@@ -115,7 +115,7 @@ export function SellerReviews({
       )}
 
       {reviews.length > 0 ? (
-        <ul className="divide-y rounded-2xl border bg-card">
+        <ul className="divide-y rounded-xl border bg-card">
           {reviews.map((r) => (
             <li key={r.id} className="flex gap-3 p-4">
               <UserAvatar name={r.reviewer.name} image={r.reviewer.image} className="size-9" />

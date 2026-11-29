@@ -30,7 +30,7 @@ export function MobileNav() {
                 )}
               >
                 {isSell ? (
-                  <span className="flex size-10 items-center justify-center rounded-full bg-brand-gradient text-white shadow-float">
+                  <span className="flex size-10 items-center justify-center rounded-full bg-primary text-primary-foreground">
                     <Icon className="size-5" />
                   </span>
                 ) : (

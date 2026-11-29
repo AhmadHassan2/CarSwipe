@@ -36,7 +36,7 @@ export default async function ProfilePage() {
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6">
-      <section className="flex flex-col items-start gap-5 rounded-2xl border bg-card p-6 shadow-card sm:flex-row sm:items-center">
+      <section className="flex flex-col items-start gap-5 rounded-xl border bg-card p-6 sm:flex-row sm:items-center">
         <UserAvatar name={p.name} image={p.image} className="size-20 text-xl" />
         <div className="min-w-0 flex-1">
           <h1 className="text-2xl font-bold tracking-tight">{p.name ?? "Your profile"}</h1>
@@ -47,12 +47,12 @@ export default async function ProfilePage() {
           </p>
           <div className="mt-2"><RatingSummaryInline average={rating.average} count={rating.count} className="text-sm" /></div>
         </div>
-        <Button asChild variant="outline" className="rounded-full"><Link href="/settings"><Settings /> Edit profile</Link></Button>
+        <Button asChild variant="outline"><Link href="/settings"><Settings /> Edit profile</Link></Button>
       </section>
 
       <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
         {stats.map((s) => (
-          <Link key={s.label} href={s.href} className="rounded-2xl border bg-card p-4 shadow-card transition-colors hover:border-foreground/20">
+          <Link key={s.label} href={s.href} className="rounded-xl border bg-card p-4 transition-colors hover:border-foreground/20">
             <s.icon className="size-5 text-muted-foreground" />
             <p className="mt-2 text-2xl font-bold tabular-nums">{s.value}</p>
             <p className="text-sm text-muted-foreground">{s.label}</p>
@@ -60,7 +60,7 @@ export default async function ProfilePage() {
         ))}
       </div>
 
-      <section className="mt-6 rounded-2xl border bg-card p-6 shadow-card">
+      <section className="mt-6 rounded-xl border bg-card p-6">
         <div className="flex items-center justify-between gap-3">
           <div>
             <h2 className="font-semibold">What you’re looking for</h2>

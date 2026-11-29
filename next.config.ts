@@ -29,6 +29,8 @@ const nextConfig: NextConfig = {
   // classic dynamic rendering model rather than Cache Components for now.
   cacheComponents: false,
   poweredByHeader: false,
+  // Hide the Next.js "N" badge in development; build and runtime errors still show.
+  devIndicators: false,
   // The Agent SDK spawns the Claude Code binary from its own package folder, so it must not be bundled.
   serverExternalPackages: ["@anthropic-ai/claude-agent-sdk"],
   images: {

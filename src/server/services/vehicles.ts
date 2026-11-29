@@ -219,3 +219,25 @@ export async function getCompareVehicles(ids: string[]) {
   const order = new Map(ids.map((id, i) => [id, i]));
   return rows.sort((a, b) => (order.get(a.id) ?? 0) - (order.get(b.id) ?? 0));
 }
+
+/** Live inventory numbers for the landing page. */
+export async function getMarketStats() {
+  const [active, sellers, cities, byBody] = await Promise.all([
+    db.vehicle.count({ where: { status: "ACTIVE" } }),
+    db.vehicle.findMany({ where: { status: "ACTIVE" }, distinct: ["sellerId"], select: { sellerId: true } }),
+    db.vehicle.findMany({ where: { status: "ACTIVE" }, distinct: ["location"], select: { location: true } }),
+    db.vehicle.groupBy({
+      by: ["bodyStyle"],
+      where: { status: "ACTIVE", bodyStyle: { not: null } },
+      _count: { _all: true },
+      _min: { price: true },
+      orderBy: { _count: { bodyStyle: "desc" } },
+    }),
+  ]);
+  return {
+    active,
+    sellers: sellers.length,
+    cities: cities.length,
+    bodyStyles: byBody.map((b) => ({ bodyStyle: b.bodyStyle!, count: b._count._all, fromPrice: b._min.price ?? 0 })),
+  };
+}

@@ -41,7 +41,7 @@ function useSave() {
 
 export function SettingsCard({ id, title, description, children }: { id: string; title: string; description?: string; children: React.ReactNode }) {
   return (
-    <section id={id} className="scroll-mt-24 rounded-2xl border bg-card p-5 shadow-card sm:p-6" aria-labelledby={`${id}-title`}>
+    <section id={id} className="scroll-mt-24 rounded-xl border bg-card p-5 sm:p-6" aria-labelledby={`${id}-title`}>
       <h2 id={`${id}-title`} className="text-lg font-semibold">{title}</h2>
       {description && <p className="mt-0.5 text-sm text-muted-foreground">{description}</p>}
       <div className="mt-5">{children}</div>
@@ -86,7 +86,7 @@ function Chips({ options, labels, value, onChange }: { options: readonly string[
         const on = value.includes(o);
         return (
           <button key={o} type="button" aria-pressed={on} onClick={() => onChange(on ? value.filter((x) => x !== o) : [...value, o])}
-            className={cn("flex items-center gap-1 rounded-full border px-3 py-1.5 text-sm", on ? "border-primary bg-primary text-primary-foreground" : "hover:border-foreground/30")}>
+            className={cn("flex items-center gap-1 rounded-md border px-3 py-1.5 text-sm", on ? "border-primary bg-primary text-primary-foreground" : "hover:border-foreground/30")}>
             {on && <Check className="size-3.5" />}{labels?.[o] ?? o}
           </button>
         );
